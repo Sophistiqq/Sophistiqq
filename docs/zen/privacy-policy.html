@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen Launcher — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef1f7;
+      --muted: #9aa4b8;
+      --accent: #7dd3fc;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fb;
+        --surface: #ffffff;
+        --border: rgba(15, 23, 42, 0.1);
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); font-size: 0.98rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(125, 211, 252, 0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: rgba(125, 211, 252, 0.08);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 18px 0;
+    }
+    @media (max-width: 600px) {
+      main { padding: 24px 18px; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Zen Launcher — Privacy Policy</h1>
+    <div class="meta">
+      Effective Date: January 1, 2027 · Package: <code>io.github.sophistiqq.zen</code> · Developer: Roi Borromeo
+    </div>
+
+    <div class="callout">
+      <strong>Short version:</strong> Zen Launcher is an offline-first Android home screen launcher with
+      <strong>zero developer backend servers, zero ads, and zero third-party analytics SDKs</strong>. Your installed
+      app list, home layouts, custom fonts, photos, alarms, calendar events, usage statistics, and <code>.zen</code>
+      backups remain strictly on your device.
+    </div>
+
+    <h2>1. Information Stored On Your Device</h2>
+    <p>All personalization data created in Zen Launcher is stored locally on your device in private app storage:</p>
+    <ul>
+      <li>Home screen widget layouts, drawer tabs, dock/wheel shortcuts, alarms, timers, and visual settings.</li>
+      <li>Imported custom fonts (<code>.ttf</code>, <code>.otf</code>, <code>.mtz</code>) and locally cached widget snapshots.</li>
+      <li>Portable <code>.zen</code> backup files exported only when you explicitly choose a destination via Android's system file picker.</li>
+    </ul>
+    <p>This local data is never uploaded to or collected by the developer.</p>
+
+    <h2>2. Sensitive Permissions &amp; How They Are Used</h2>
+    <p>Zen Launcher requests certain Android permissions strictly to power user-facing launcher features on-device:</p>
+    <ul>
+      <li><strong>Installed Apps (<code>QUERY_ALL_PACKAGES</code>):</strong> Required for core Android home screen (<code>CATEGORY_HOME</code>) functionality to list, search, organize into drawer tabs/folders, and launch your installed apps. Your app list is never transmitted off your device.</li>
+      <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>, optional):</strong> Used solely on-device when you enable the optional Gaming HUD or Global Edge Wheel to detect the active foreground app (for example, switching to your Gaming wheel when a game is open). Usage data is never logged externally or shared.</li>
+      <li><strong>Calendar (<code>READ_CALENDAR</code>, optional):</strong> Used solely on-device when you enable Google Calendar sync in the Countdown widget to display your next upcoming event date. Calendar data is never uploaded or shared.</li>
+      <li><strong>Alarms, Exact Timing &amp; Full-Screen Alerts (<code>SCHEDULE_EXACT_ALARM</code>, <code>USE_FULL_SCREEN_INTENT</code>, <code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, optional):</strong> Used only when you create alarms or timers in the built-in Alarm &amp; Timer widget so alarms ring accurately on the lock screen.</li>
+      <li><strong>Display Over Other Apps &amp; Special-Use Foreground Service (<code>SYSTEM_ALERT_WINDOW</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>, optional):</strong> Used only if you explicitly enable the optional Global Edge Wheel quick-launch overlay (available on 3-button navigation).</li>
+      <li><strong>Modify System Settings &amp; Do Not Disturb (<code>WRITE_SETTINGS</code>, <code>ACCESS_NOTIFICATION_POLICY</code>, optional):</strong> Used only if you tap the Quick Controls widget to toggle auto-rotate, screen brightness, or Do Not Disturb.</li>
+      <li><strong>App Uninstall &amp; Wallpaper (<code>REQUEST_DELETE_PACKAGES</code>, <code>SET_WALLPAPER</code>):</strong> Used only when you explicitly choose to uninstall an app from Zen's app action menu or apply a wallpaper.</li>
+      <li><strong>Photos &amp; Media URIs (optional):</strong> Accessed only via Android's system picker when you choose photos for the Photo Frame widget or widget backdrops.</li>
+    </ul>
+
+    <h2>3. External Network Requests</h2>
+    <p>Zen Launcher makes no background tracking calls. It connects to only three external services, and only when the corresponding feature is used:</p>
+    <ul>
+      <li><strong>Open-Meteo (<code>api.open-meteo.com</code> &amp; <code>geocoding-api.open-meteo.com</code>):</strong> Read-only weather forecasts and city search for Weather widgets using the city coordinates you select. No device identifiers or precise GPS location are sent.</li>
+      <li><strong>ZenQuotes (<code>zenquotes.io/api/random</code>):</strong> Read-only random daily quote fetch for the Quote widget, with built-in offline fallback quotes.</li>
+      <li><strong>Google Play Billing:</strong> Used to process the optional one-time <em>Zen Pro</em> purchase (<code>zen_pro_unlock</code>) and restore previous purchases. Google Play Billing is operated by Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>, and Google's Play Billing library may collect purchase history and diagnostic telemetry required to process transactions and prevent fraud.</li>
+    </ul>
+
+    <h2>4. Data Sharing &amp; Selling</h2>
+    <p>We do not sell, rent, or share personal data with third parties, data brokers, or advertising networks. Zen Launcher contains no ads and no third-party advertising or analytics SDKs.</p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>Because Zen Launcher does not operate user accounts or cloud servers, you have full control over all data directly on your device. Clearing Zen Launcher's app data in Android Settings or uninstalling the app permanently removes all locally stored layouts, alarms, fonts, and caches.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>Zen Launcher is a general-audience Android utility and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy if new features or platform requirements are introduced. Any updates will be posted on this page with an updated effective date.</p>
+
+    <h2>8. Contact</h2>
+    <p>If you have questions about this Privacy Policy or Zen Launcher's privacy practices, contact the developer at <a href="mailto:roi.for.work@gmail.com">roi.for.work@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
